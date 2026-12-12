@@ -11,7 +11,7 @@
 
     <!-- Nav Links -->
     <ul class="nav-links" :class="{ open: isOpen }">
-      <li class="link"><RouterLink to="/Beranda" @click="closeMenu">BERANDA</RouterLink></li>
+      <li class="link"><RouterLink to="/" @click="closeMenu">BERANDA</RouterLink></li>
       <li class="link"><RouterLink to="/tentang" @click="closeMenu">TENTANG</RouterLink></li>
       <li class="link"><RouterLink to="/spot" @click="closeMenu">SPOT</RouterLink></li>
 

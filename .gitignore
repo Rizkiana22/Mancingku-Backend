@@ -44,4 +44,7 @@ test-output/
 # Data validation
 data_validation.sql
 
+# Local agent instructions
+/AGENTS.md
+
 .env

@@ -23,7 +23,7 @@ const hideNavbar = computed(() => {
 
 // Footer cuma muncul di BERANDA & TENTANG
 const showFooter = computed(() => {
-  return route.path === '/Beranda' || route.path === '/tentang' || route.path === '/blog'
+  return route.path === '/' || route.path === '/Beranda' || route.path === '/tentang' || route.path === '/blog'
 })
 </script>
 

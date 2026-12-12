@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Indeks from '@/views/Indeks.vue'
 import Beranda from '@/views/BerandaSection/Beranda.vue'
 import Tentang from '@/views/AboutSection/Tentang.vue'
 import CariSpot from '@/views/SpotSection/CariSpot.vue'
@@ -16,8 +15,8 @@ import Admin from '@/views/Admin/SpotAdmin.vue'
 
 
 const routes = [
-  { path: '/', name: 'Indeks', component: Indeks },
-  { path: '/Beranda', name: 'Beranda', component: Beranda },
+  { path: '/', name: 'Beranda', component: Beranda },
+  { path: '/Beranda', redirect: '/' },
   { path: '/tentang', name: 'Tentang', component: Tentang, meta: { title: 'Tentang | Mancingku' } },
   { path: '/spot', name: 'CariSpot', component: CariSpot, meta: { title: 'Cari Spot | Mancingku' } },
   { path: '/peralatan', name: 'Peralatan', component: Peralatan, meta: { title: 'Peralatan | Mancingku' } },
@@ -26,6 +25,7 @@ const routes = [
   { path: '/comment/:id', name: 'CommentPage', component: () => import('@/views/SpotSection/CommentPage.vue'), meta: { title: 'Ulasan | Mancingku' } },
   { path: '/signIn', name: 'signIn', component: Signin, meta: { title: 'Masuk | Mancingku' } },
   { path: '/signUp', name: 'signUp', component: signUp, meta: { title: 'Daftar | Mancingku' } },
+  { path: '/change-password', name: 'ChangePassword', component: () => import('@/views/AuthSection/ChangePassword.vue'), meta: { title: 'Ganti Password | Mancingku' } },
   { path: '/Profile', name: 'Profile', component: Profile, meta: { title: 'Profil | Mancingku' } },
   { path: '/Admin', name: 'Admin', component: Admin, meta: { title: 'Admin | Mancingku' } },
   { path: '/BookingPage/:spotId/:slug', name: 'BookingPage', component: BookingPage, meta: { title: 'Booking | Mancingku' } },

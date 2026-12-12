@@ -3,24 +3,56 @@
     <aside class="sidebar">
       <div class="menu">
         <!-- Profil -->
-        <div
+        <button
+          type="button"
           class="menu-item"
           :class="{ active: activeMenu === 'profil' }"
-          @click="activeMenu = 'profil'"
+          :aria-expanded="showProfileMenu"
+          @click="toggleProfileMenu"
         >
-          <i class="ri-user-3-line"></i>
+          <i class="ri-user-3-line" aria-hidden="true"></i>
           <span>Profil</span>
-        </div>
+          <i
+            class="ri-arrow-down-s-line arrow"
+            :class="{ open: showProfileMenu }"
+            aria-hidden="true"
+          ></i>
+        </button>
+
+        <!-- Dropdown menu profil -->
+        <ul v-show="showProfileMenu" class="ticket-dropdown">
+          <li>
+            <button
+              type="button"
+              class="ticket-item submenu-btn"
+              @click="selectProfile"
+            >
+              • Data Profil
+            </button>
+          </li>
+          <li>
+            <RouterLink to="/change-password" class="ticket-item submenu-link">
+              • Ganti Password
+            </RouterLink>
+          </li>
+        </ul>
 
         <!-- Tiket Saya -->
-        <div class="menu-item" @click="toggleTicketMenu">
-          <i class="ri-ticket-line"></i>
+        <button
+          type="button"
+          class="menu-item"
+          :class="{ active: activeMenu === 'tiket' }"
+          :aria-expanded="showTickets"
+          @click="toggleTicketMenu"
+        >
+          <i class="ri-ticket-line" aria-hidden="true"></i>
           <span>Tiket Saya</span>
           <i
             class="ri-arrow-down-s-line arrow"
             :class="{ open: showTickets }"
+            aria-hidden="true"
           ></i>
-        </div>
+        </button>
 
         <!-- Dropdown daftar tiket -->
         <ul v-show="showTickets" class="ticket-dropdown">
@@ -106,6 +138,7 @@ import QRcode from "qrcode";
 
 
 const activeMenu = ref("profil");
+const showProfileMenu = ref(false);
 const showTickets = ref(false);
 const selectedTicket = ref(null);
 const tickets  = ref([]);
@@ -150,6 +183,15 @@ const pageTitle = computed(() =>
     ? "Detail Tiket"
     : "Tiket Saya"
 );
+
+function toggleProfileMenu() {
+  activeMenu.value = "profil";
+  showProfileMenu.value = !showProfileMenu.value;
+}
+
+function selectProfile() {
+  activeMenu.value = "profil";
+}
 
 function toggleTicketMenu() {
   showTickets.value = !showTickets.value;
@@ -292,7 +334,21 @@ const formatJam = (jam) => {
   cursor: pointer;
   color: #bbb;
   font-size: 16px;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
   transition: 0.3s;
+}
+
+.menu-item:focus-visible,
+.submenu-btn:focus-visible,
+.submenu-link:focus-visible {
+  outline: 2px solid #ffb341;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .menu-item.active,
@@ -322,6 +378,21 @@ const formatJam = (jam) => {
   cursor: pointer;
   margin: 4px 0;
   transition: color 0.2s;
+}
+
+.submenu-btn {
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  font-family: inherit;
+  text-align: left;
+  width: 100%;
+}
+
+.submenu-link {
+  display: block;
+  padding: 4px 0;
+  text-decoration: none;
 }
 
 .ticket-item:hover {
@@ -372,6 +443,12 @@ input[readonly] {
   color: #000000;
 }
 
+input:focus-visible,
+.btn-save:focus-visible {
+  outline: 2px solid #ffb341;
+  outline-offset: 2px;
+}
+
 .save-container {
   justify-content: center;
   display: flex;
@@ -381,6 +458,7 @@ input[readonly] {
   border: none;
   border-radius: 5px;
   width: 20vh;
+  min-height: 44px;
   background-color: #ffb341;
   color: #ffffff;
   cursor: pointer;
@@ -412,6 +490,7 @@ input[readonly] {
 
   .sidebar {
     width: 100%;
+    box-sizing: border-box;
     flex-direction: row;
     justify-content: space-between;
     padding: 15px 20px;
@@ -429,7 +508,7 @@ input[readonly] {
   .btn-save {
     width: 30vh;
     font-size: 15px;
-    height: 30px;
+    min-height: 44px;
   }
 
   .ticket-detail {
