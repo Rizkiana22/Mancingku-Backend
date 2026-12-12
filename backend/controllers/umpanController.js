@@ -2,7 +2,7 @@ import { getAllUmpan, createUmpan, updateUmpan, deleteUmpan } from "../models/um
 
 export const showUmpan = (req, res) => {
     getAllUmpan((err, data) => {
-        if (err) res.send(err);
+        if (err) return res.send(err);
         res.json(data);
     });
 };
@@ -10,7 +10,7 @@ export const showUmpan = (req, res) => {
 export const addUmpan = (req, res) => {
     const data = req.body;
     createUmpan(data, (err, result) => {
-        if (err) res.send(err);
+        if (err) return res.send(err);
         res.json({ message: "Umpan added", result });
     });
 };
@@ -19,7 +19,7 @@ export const editUmpan = (req, res) => {
     const id = req.params.id;
     const data = req.body;
     updateUmpan(data, id, (err, result) => {
-        if (err) res.send(err);
+        if (err) return res.send(err);
         res.json({ message: "Umpan updated", result });
     });
 };
@@ -27,7 +27,7 @@ export const editUmpan = (req, res) => {
 export const removeUmpan = (req, res) => {
     const id = req.params.id;
     deleteUmpan(id, (err, result) => {
-        if (err) res.send(err);
+        if (err) return res.send(err);
         res.json({ message: "Umpan deleted", result });
     });
 };

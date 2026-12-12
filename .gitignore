@@ -34,4 +34,14 @@ coverage
 # Vitest
 __screenshots__/
 
+# JMeter
+*.jtl
+jmeter.log
+
+# Testing
+test-output/
+
+# Data validation
+data_validation.sql
+
 .env
